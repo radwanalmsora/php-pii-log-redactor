@@ -216,6 +216,7 @@ final class RedactorTest extends TestCase
         self::assertSame(RuntimeException::class, $result['exception']['class']);
         self::assertSame('No account for [REDACTED:email]', $result['exception']['message']);
         self::assertSame(42, $result['exception']['code']);
+        self::assertIsArray($result['exception']['previous']);
         self::assertSame('inner [REDACTED:email]', $result['exception']['previous']['message']);
         self::assertArrayHasKey('trace', $result['exception']);
     }
