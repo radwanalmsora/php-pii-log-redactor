@@ -1,0 +1,70 @@
+{
+    "name": "radwanalmsora/php-pii-log-redactor",
+    "description": "Automatically redact sensitive data (e-mails, payment cards, phone numbers, IBANs, tokens, API keys, passwords) from PSR-3 and Monolog logs before they are written.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "pii", "redaction", "redactor", "log", "logging", "psr-3", "monolog", "monolog-processor",
+        "privacy", "gdpr", "pci-dss", "data-masking", "sanitize", "security", "credit-card", "secrets"
+    ],
+    "homepage": "https://github.com/radwanalmsora/php-pii-log-redactor",
+    "authors": [
+        {
+            "name": "Radwan Almsora",
+            "homepage": "https://github.com/radwanalmsora"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/radwanalmsora/php-pii-log-redactor/issues",
+        "source": "https://github.com/radwanalmsora/php-pii-log-redactor",
+        "security": "https://github.com/radwanalmsora/php-pii-log-redactor/security/policy"
+    },
+    "require": {
+        "php": "^8.1",
+        "psr/log": "^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "monolog/monolog": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "monolog/monolog": "Required (^3.0) to use the PiiRedactingProcessor."
+    },
+    "autoload": {
+        "psr-4": {
+            "Radwanalmsora\\PiiLogRedactor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Radwanalmsora\\PiiLogRedactor\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "cs": "php-cs-fixer fix --dry-run --diff --allow-risky=yes",
+        "cs-fix": "php-cs-fixer fix --allow-risky=yes",
+        "check": [
+            "@cs",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Run the PHPUnit test suite.",
+        "analyse": "Run PHPStan static analysis.",
+        "cs": "Check code style (no changes are made).",
+        "cs-fix": "Fix code style.",
+        "check": "Run code style check, static analysis and tests."
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
